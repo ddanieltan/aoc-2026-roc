@@ -3,10 +3,27 @@ Trying out https://www.roc-lang.org/
 
 ## What I like about Roc
 
-1. Importing a file is so convenient! 
+1. Importing a file and `dbg` is so convenient! 
 ```
 import "sample.txt" as sample : Str
 ```
+
+```
+# function can have a non-string type return
+total_distance : List(U64) -> U64
+total_distance = |positions| {
+	var $current = 0
+	var $distance = 0
+
+	for idx in positions {
+		... logic
+
+        # but `dbg` can print Str representation of any variable mid function!
+        dbg $current
+	}
+}
+```
+
 
 ## What I did not like/confused me
 
